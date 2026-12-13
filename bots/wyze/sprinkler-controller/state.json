@@ -1,0 +1,5 @@
+{
+  "last_watered": null,
+  "irrigations": [],
+  "_note": "Updated by run_cycle.py after each live run. irrigations: [{date, inches, zones_completed}]"
+}

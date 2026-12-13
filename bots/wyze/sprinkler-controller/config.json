@@ -1,0 +1,42 @@
+{
+  "_comment": "Weather-aware controller for the Vero Sprinklers Wyze switch. Depths in inches, times America/New_York.",
+  "site": {
+    "address": "[REDACTED street address], Vero Beach, FL",
+    "latitude": "[REDACTED]",
+    "longitude": "[REDACTED]",
+    "timezone": "America/New_York"
+  },
+  "switch": {
+    "nickname": "Vero Sprinklers",
+    "mac": "LD_SS1_7C78B2FE1639",
+    "model": "LD_SS1"
+  },
+  "cycle": {
+    "zones": 4,
+    "zone_minutes": null,
+    "_zone_minutes_note": "PLACEHOLDER: could not read the existing Wyze schedule; Jason must supply minutes per zone (legal max 60). run_cycle.py refuses to run live while null.",
+    "dry_run_default_zone_minutes": 30,
+    "off_gap_minutes": 1,
+    "finish_by": "06:00",
+    "inches_per_run": 0.5,
+    "_inches_per_run_note": "PLACEHOLDER estimate of water applied per zone per full cycle; verify with a catch-cup test. Legal max 0.75 in per zone."
+  },
+  "rules": {
+    "address_parity": "even",
+    "allowed_weekdays_dst": ["Thursday", "Sunday"],
+    "allowed_weekdays_est": ["Sunday"],
+    "prohibited_hours": [10, 16],
+    "max_minutes_per_zone": 60,
+    "max_inches_per_zone": 0.75
+  },
+  "logic": {
+    "root_zone_capacity_in": 0.75,
+    "trigger_deficit_in": 0.5,
+    "min_effective_rain_in": 0.1,
+    "rain_skip_next48h_in": 0.5,
+    "wetting_rain_in": 0.5,
+    "max_days_without_water": 8,
+    "lookback_days": 14,
+    "kc_by_month": {"1": 0.45, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.85, "6": 0.85, "7": 0.85, "8": 0.85, "9": 0.8, "10": 0.7, "11": 0.55, "12": 0.45}
+  }
+}
